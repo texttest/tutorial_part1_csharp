@@ -1,0 +1,19 @@
+<Project>
+  <!-- Settings shared by every project in the tutorial -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Build output goes in the 'artifacts' folder next to this file, e.g. artifacts/bin/HelloWorld/debug/HelloWorld.dll.
+         The TextTest config files run the programs from there. -->
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+
+    <!-- Format numbers and dates the same way on every computer, whatever its language settings,
+         so that output approved on one computer also passes on another -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+
+    <!-- Run on a newer .NET too, if .NET 10 itself isn't installed -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+</Project>

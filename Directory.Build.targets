@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    Runs an exercise's TextTest suite in the console: 'dotnet build -t:TextTest'.
+    Needs 'texttestc' on the PATH. To view and approve differences, use the GUI instead: texttest -d test/texttest
+
+    It runs in the projects that set 'TextTestApp' to the name of a TextTest application (the extension
+    of its config file), after building them. Those projects are in src/ or test/ in an exercise's folder,
+    and the suite is in test/texttest in the same exercise.
+  -->
+  <Target Name="TextTest" DependsOnTargets="Build" Condition="'$(TextTestApp)' != ''">
+    <PropertyGroup>
+      <TextTestSuite Condition="'$(TextTestSuite)' == ''">$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), '..', '..', 'test', 'texttest'))</TextTestSuite>
+    </PropertyGroup>
+    <Exec Command="texttestc -d &quot;$(TextTestSuite.TrimEnd('\/'))&quot; -a $(TextTestApp) -con" />
+  </Target>
+</Project>

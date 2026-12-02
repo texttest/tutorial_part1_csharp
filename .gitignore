@@ -1,0 +1,27 @@
+# IDEs
+**/.idea
+**/.vs
+**/.vscode
+*.user
+*.iml
+
+# TextTest
+**/*.received.*
+
+# macOS
+**/.DS_Store
+
+# .NET build output
+artifacts/
+bin/
+obj/
+
+# pyenv
+.python-version
+venv
+.venv
+
+# Program output, when run with 'dotnet run'
+minesweeper.log
+logs.zip
+*.txt.new
