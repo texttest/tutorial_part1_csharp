@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SearchReplace/SearchReplace.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TextTest.Tutorial.SearchReplace</RootNamespace>
+    <!-- For 'dotnet build -t:TextTest': the suite in test/texttest, with config.replace -->
+    <TextTestApp>replace</TextTestApp>
+  </PropertyGroup>
+
+</Project>

@@ -15,4 +15,7 @@
   <Folder Name="/minesweeper/">
     <Project Path="minesweeper/src/Minesweeper/Minesweeper.csproj" />
   </Folder>
+  <Folder Name="/search_replace/">
+    <Project Path="search_replace/src/SearchReplace/SearchReplace.csproj" />
+  </Folder>
 </Solution>
