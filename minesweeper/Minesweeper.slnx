@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path="sample_input.txt" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Minesweeper/Minesweeper.csproj" />
   </Folder>

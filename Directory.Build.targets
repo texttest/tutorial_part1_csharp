@@ -13,4 +13,12 @@
     </PropertyGroup>
     <Exec Command="texttestc -d &quot;$(TextTestSuite.TrimEnd('\/'))&quot; -a $(TextTestApp) -con" />
   </Target>
+
+  <!--
+    Shows the TextTest suite in the IDE's solution view, in a folder 'texttest' under the project
+    that runs it. The files are only shown: they aren't built or copied anywhere.
+  -->
+  <ItemGroup Condition="'$(TextTestApp)' != ''">
+    <None Include="$(MSBuildProjectDirectory)/../../test/texttest/**" LinkBase="texttest" />
+  </ItemGroup>
 </Project>
