@@ -1,13 +1,3 @@
 namespace TextTest.Tutorial.Supermarket.Model;
 
-public class ProductQuantity
-{
-    public ProductQuantity(Product product, double weight)
-    {
-        Product = product;
-        Quantity = weight;
-    }
-
-    public Product Product { get; }
-    public double Quantity { get; }
-}
+public record ProductQuantity(Product Product, double Quantity);

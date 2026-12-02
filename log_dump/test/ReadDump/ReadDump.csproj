@@ -2,7 +2,6 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <RootNamespace>TextTest.Tutorial.LogDump</RootNamespace>
     <!-- For 'dotnet build -t:TextTest': the suite in test/texttest, with config.ld.
          It's here rather than in LogDump.csproj, so that the tests run once both programs are built. -->
     <TextTestApp>ld</TextTestApp>

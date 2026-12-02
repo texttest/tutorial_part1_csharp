@@ -2,45 +2,28 @@ namespace TextTest.Tutorial.Supermarket.Model;
 
 public class ShoppingCart
 {
-    private readonly List<ProductQuantity> _items = new();
-    private readonly Dictionary<Product, double> _productQuantities = new();
+    private readonly List<ProductQuantity> _items = [];
+    private readonly Dictionary<Product, double> _productQuantities = [];
 
-    internal List<ProductQuantity> GetItems()
-    {
-        return new List<ProductQuantity>(_items);
-    }
+    public IReadOnlyList<ProductQuantity> Items => _items;
 
-    internal void AddItem(Product product)
+    public void AddItem(Product product)
     {
         AddItemQuantity(product, 1.0);
-    }
-
-    internal Dictionary<Product, double> ProductQuantities()
-    {
-        return _productQuantities;
     }
 
     public void AddItemQuantity(Product product, double quantity)
     {
         _items.Add(new ProductQuantity(product, quantity));
-        if (_productQuantities.ContainsKey(product))
-        {
-            _productQuantities[product] = _productQuantities[product] + quantity;
-        }
-        else
-        {
-            _productQuantities.Add(product, quantity);
-        }
+        _productQuantities[product] = _productQuantities.GetValueOrDefault(product) + quantity;
     }
 
     internal void HandleOffers(Receipt receipt, Dictionary<Product, Offer> offers, ISupermarketCatalog catalog)
     {
-        foreach (var p in ProductQuantities().Keys)
+        foreach (var (p, quantity) in _productQuantities)
         {
-            var quantity = _productQuantities[p];
-            if (offers.ContainsKey(p))
+            if (offers.TryGetValue(p, out var offer))
             {
-                var offer = offers[p];
                 var unitPrice = catalog.GetUnitPrice(p);
                 var quantityAsInt = (int) quantity;
                 Discount? discount = null;

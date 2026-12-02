@@ -4,23 +4,17 @@ namespace TextTest.Tutorial.Minesweeper;
 /// Reads minefields one at a time. Each starts with a line giving its height and width, followed by
 /// one line per row, where '*' is a mine. A line "0 0" ends the input.
 /// </summary>
-public class MinefieldReader
+public class MinefieldReader(TextReader input)
 {
-    private readonly TextReader _input;
-
-    public MinefieldReader(TextReader input)
-    {
-        _input = input;
-    }
-
-    /// <returns>the next minefield, or null when the input has ended.</returns>
+    /// <returns>The next minefield, or null when the input has ended.</returns>
     public Minefield? ReadNext()
     {
-        var shape = _input.ReadLine();
+        var shape = input.ReadLine();
         if (shape == null || shape.Trim() == "0 0")
         {
             return null;
         }
+        // Splitting on null splits on any whitespace
         var dimensions = shape.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         var height = int.Parse(dimensions[0]);
         var width = int.Parse(dimensions[1]);
@@ -29,7 +23,7 @@ public class MinefieldReader
         var field = new Minefield(height, width);
         for (var row = 0; row < height; row++)
         {
-            var line = _input.ReadLine();
+            var line = input.ReadLine();
             if (line == null)
             {
                 return null;

@@ -1,23 +1,18 @@
+using System.Text;
+
 namespace TextTest.Tutorial.Minesweeper;
 
 /// <summary>
 /// A rectangular minefield. Each square is either a mine, or the number of mines next to it: its clue.
 /// </summary>
-public class Minefield
+public class Minefield(int height, int width)
 {
     private const int Mine = -1;
 
-    private readonly int[,] _squares;
+    private readonly int[,] _squares = new int[height, width];
 
-    public Minefield(int height, int width)
-    {
-        Height = height;
-        Width = width;
-        _squares = new int[height, width];
-    }
-
-    public int Height { get; }
-    public int Width { get; }
+    public int Height => height;
+    public int Width => width;
 
     public void PlaceMine(int row, int column)
     {
@@ -34,25 +29,20 @@ public class Minefield
         }
     }
 
-    /// <returns>one line of text per row: '*' for a mine, otherwise the number of mines next to the square.</returns>
-    public List<string> GetClues()
+    /// <returns>One line of text per row: '*' for a mine, otherwise the number of mines next to the square.</returns>
+    public IEnumerable<string> GetClues()
     {
-        var rows = new List<string>(Height);
-        for (var row = 0; row < Height; row++)
+        for (var row = 0; row < height; row++)
         {
-            var line = new System.Text.StringBuilder(Width);
-            for (var column = 0; column < Width; column++)
+            var line = new StringBuilder(width);
+            for (var column = 0; column < width; column++)
             {
                 var square = _squares[row, column];
                 line.Append(square == Mine ? "*" : square.ToString());
             }
-            rows.Add(line.ToString());
+            yield return line.ToString();
         }
-        return rows;
     }
 
-    private bool IsInside(int row, int column)
-    {
-        return row >= 0 && row < Height && column >= 0 && column < Width;
-    }
+    private bool IsInside(int row, int column) => row >= 0 && row < height && column >= 0 && column < width;
 }

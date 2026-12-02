@@ -4,31 +4,18 @@ using TextTest.Tutorial.Supermarket.Model;
 
 namespace TextTest.Tutorial.Supermarket;
 
-public class ReceiptPrinter
+public class ReceiptPrinter(int columns = 40)
 {
-    private readonly int _columns;
-
-    public ReceiptPrinter() : this(40)
-    {
-    }
-
-    public ReceiptPrinter(int columns)
-    {
-        _columns = columns;
-    }
-
     public string PrintReceipt(Receipt receipt)
     {
         var result = new StringBuilder();
-        foreach (var item in receipt.GetItems())
+        foreach (var item in receipt.Items)
         {
-            var receiptItem = PresentReceiptItem(item);
-            result.Append(receiptItem);
+            result.Append(PresentReceiptItem(item));
         }
-        foreach (var discount in receipt.GetDiscounts())
+        foreach (var discount in receipt.Discounts)
         {
-            var discountPresentation = PresentDiscount(discount);
-            result.Append(discountPresentation);
+            result.Append(PresentDiscount(discount));
         }
 
         result.Append('\n');
@@ -38,51 +25,32 @@ public class ReceiptPrinter
 
     private string PresentReceiptItem(ReceiptItem item)
     {
-        var totalPricePresentation = PresentPrice(item.TotalPrice);
-        var name = item.Product.Name;
-
-        var line = FormatLineWithWhitespace(name, totalPricePresentation);
-
+        var line = FormatLineWithWhitespace(item.Product.Name, PresentPrice(item.TotalPrice));
         if (item.Quantity != 1)
         {
-            line += "  " + PresentPrice(item.Price) + " * " + PresentQuantity(item) + "\n";
+            line += $"  {PresentPrice(item.Price)} * {PresentQuantity(item)}\n";
         }
         return line;
     }
 
     private string PresentDiscount(Discount discount)
     {
-        var name = discount.Description + "(" + discount.Product.Name + ")";
-        var value = PresentPrice(discount.DiscountAmount);
-
-        return FormatLineWithWhitespace(name, value);
+        var name = $"{discount.Description}({discount.Product.Name})";
+        return FormatLineWithWhitespace(name, PresentPrice(discount.DiscountAmount));
     }
 
     private string PresentTotal(Receipt receipt)
     {
-        var name = "Total: ";
-        var value = PresentPrice(receipt.GetTotalPrice());
-        return FormatLineWithWhitespace(name, value);
+        return FormatLineWithWhitespace("Total: ", PresentPrice(receipt.TotalPrice));
     }
 
     private string FormatLineWithWhitespace(string name, string value)
     {
-        var line = new StringBuilder();
-        line.Append(name);
-        var whitespaceSize = _columns - name.Length - value.Length;
-        for (var i = 0; i < whitespaceSize; i++)
-        {
-            line.Append(' ');
-        }
-        line.Append(value);
-        line.Append('\n');
-        return line.ToString();
+        var whitespace = new string(' ', Math.Max(0, columns - name.Length - value.Length));
+        return $"{name}{whitespace}{value}\n";
     }
 
-    private static string PresentPrice(double price)
-    {
-        return price.ToString("F2", CultureInfo.InvariantCulture);
-    }
+    private static string PresentPrice(double price) => price.ToString("F2", CultureInfo.InvariantCulture);
 
     private static string PresentQuantity(ReceiptItem item)
     {

@@ -1,14 +1,8 @@
 namespace TextTest.Tutorial.Supermarket.Model;
 
-public class Teller
+public class Teller(ISupermarketCatalog catalog)
 {
-    private readonly ISupermarketCatalog _catalog;
-    private readonly Dictionary<Product, Offer> _offers = new();
-
-    public Teller(ISupermarketCatalog catalog)
-    {
-        _catalog = catalog;
-    }
+    private readonly Dictionary<Product, Offer> _offers = [];
 
     public void AddSpecialOffer(SpecialOfferType offerType, Product product, double argument)
     {
@@ -18,16 +12,13 @@ public class Teller
     public Receipt ChecksOutArticlesFrom(ShoppingCart theCart)
     {
         var receipt = new Receipt();
-        var productQuantities = theCart.GetItems();
-        foreach (var pq in productQuantities)
+        foreach (var (p, quantity) in theCart.Items)
         {
-            var p = pq.Product;
-            var quantity = pq.Quantity;
-            var unitPrice = _catalog.GetUnitPrice(p);
+            var unitPrice = catalog.GetUnitPrice(p);
             var price = quantity * unitPrice;
             receipt.AddProduct(p, quantity, unitPrice, price);
         }
-        theCart.HandleOffers(receipt, _offers, _catalog);
+        theCart.HandleOffers(receipt, _offers, catalog);
 
         return receipt;
     }

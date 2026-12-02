@@ -2,7 +2,6 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <RootNamespace>TextTest.Tutorial.CreditCardValidator</RootNamespace>
     <!-- For 'dotnet build -t:TextTest': the suite in test/texttest, with config.validator -->
     <TextTestApp>validator</TextTestApp>
   </PropertyGroup>

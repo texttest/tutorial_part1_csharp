@@ -2,21 +2,27 @@ namespace TextTest.Tutorial.Supermarket.Model;
 
 public class Receipt
 {
-    private readonly List<ReceiptItem> _items = new();
-    private readonly List<Discount> _discounts = new();
+    private readonly List<ReceiptItem> _items = [];
+    private readonly List<Discount> _discounts = [];
 
-    public double GetTotalPrice()
+    public IReadOnlyList<ReceiptItem> Items => _items;
+    public IReadOnlyList<Discount> Discounts => _discounts;
+
+    public double TotalPrice
     {
-        var total = 0.0;
-        foreach (var item in _items)
+        get
         {
-            total += item.TotalPrice;
+            var total = 0.0;
+            foreach (var item in _items)
+            {
+                total += item.TotalPrice;
+            }
+            foreach (var discount in _discounts)
+            {
+                total += discount.DiscountAmount;
+            }
+            return total;
         }
-        foreach (var discount in _discounts)
-        {
-            total += discount.DiscountAmount;
-        }
-        return total;
     }
 
     public void AddProduct(Product p, double quantity, double price, double totalPrice)
@@ -24,18 +30,8 @@ public class Receipt
         _items.Add(new ReceiptItem(p, quantity, price, totalPrice));
     }
 
-    public List<ReceiptItem> GetItems()
-    {
-        return new List<ReceiptItem>(_items);
-    }
-
     public void AddDiscount(Discount discount)
     {
         _discounts.Add(discount);
-    }
-
-    public List<Discount> GetDiscounts()
-    {
-        return _discounts;
     }
 }
