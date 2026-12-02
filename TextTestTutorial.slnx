@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/credit_card_validator/">
+    <Project Path="credit_card_validator/src/CreditCardValidator/CreditCardValidator.csproj" />
+  </Folder>
   <Folder Name="/hello_world/">
     <Project Path="hello_world/src/HelloWorld/HelloWorld.csproj" />
   </Folder>
