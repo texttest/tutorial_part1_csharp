@@ -8,4 +8,7 @@
   <Folder Name="/hello_world/">
     <Project Path="hello_world/src/HelloWorld/HelloWorld.csproj" />
   </Folder>
+  <Folder Name="/minesweeper/">
+    <Project Path="minesweeper/src/Minesweeper/Minesweeper.csproj" />
+  </Folder>
 </Solution>
