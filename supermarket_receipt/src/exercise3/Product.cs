@@ -1,4 +1,4 @@
-namespace TextTest.Tutorial.Supermarket.Model;
+namespace TextTest.Tutorial.Supermarket;
 
 /// <summary>Two products are the same if they have the same name and unit.</summary>
 /// <param name="name">The product's name.</param>

@@ -1,7 +1,7 @@
 # The System Under Test: the test rig, which drives the production code. It's the program dotnet
 # built, in the artifacts folder at the top of the tutorial, next to the production code it uses.
 # Build it first: 'dotnet build' in the supermarket_receipt folder
-executable:${TEXTTEST_ROOT}/../../../artifacts/bin/SupermarketReceipt.TextTest/debug/SupermarketReceipt.TextTest.dll
+executable:${TEXTTEST_ROOT}/../../../artifacts/bin/SupermarketReceipt.TextTests/debug/SupermarketReceipt.TextTests.dll
 
 # Runs it with the 'dotnet' command
 interpreter:dotnet

@@ -6,7 +6,7 @@ Supermarket offers are surprisingly fiddly: three for the price of two, ten perc
 
 ## How the tests work
 
-The code here is a library, not a program, so there is a test rig to get you started: `test/SupermarketReceipt.TextTest`. It reads three csv files from its working folder, containing the product catalog, the special offers and the shopping cart. It calls the production code to check out the cart, then prints the outcome in the form of a receipt, with the `ReceiptPrinter` beside it.
+The code here is a library, not a program, so there is a test rig to get you started: `test/SupermarketReceipt.TextTests`. It reads three csv files from its working folder, containing the product catalog, the special offers and the shopping cart. It calls the production code to check out the cart, then prints the outcome in the form of a receipt, with the `ReceiptPrinter` beside it.
 
 - `catalog.csv`: name,unit,price - where unit is a `ProductUnit` (`Each` or `Kilo`)
 - `offers.csv`: name,offer,argument - where offer is a `SpecialOfferType` (e.g. `TenPercentDiscount`)

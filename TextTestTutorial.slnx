@@ -35,29 +35,29 @@
   <Folder Name="/supermarket_receipt/">
     <File Path="supermarket_receipt/README.md" />
     <Project Path="supermarket_receipt/src/SupermarketReceipt/SupermarketReceipt.csproj" />
-    <Project Path="supermarket_receipt/test/SupermarketReceipt.TextTest/SupermarketReceipt.TextTest.csproj" />
+    <Project Path="supermarket_receipt/test/SupermarketReceipt.TextTests/SupermarketReceipt.TextTests.csproj" />
   </Folder>
   <Folder Name="/supermarket_receipt/exercise0/">
-    <File Path="supermarket_receipt/src/exercise0/Model/Product.cs" />
-    <File Path="supermarket_receipt/src/exercise0/Model/Receipt.cs" />
-    <File Path="supermarket_receipt/src/exercise0/Model/ShoppingCart.cs" />
+    <File Path="supermarket_receipt/src/exercise0/Product.cs" />
+    <File Path="supermarket_receipt/src/exercise0/Receipt.cs" />
+    <File Path="supermarket_receipt/src/exercise0/ShoppingCart.cs" />
   </Folder>
   <Folder Name="/supermarket_receipt/exercise1/">
-    <File Path="supermarket_receipt/src/exercise1/Model/ShoppingCart.cs" />
+    <File Path="supermarket_receipt/src/exercise1/ShoppingCart.cs" />
   </Folder>
   <Folder Name="/supermarket_receipt/exercise2/">
-    <File Path="supermarket_receipt/src/exercise2/Model/Receipt.cs" />
+    <File Path="supermarket_receipt/src/exercise2/Receipt.cs" />
   </Folder>
   <Folder Name="/supermarket_receipt/exercise3/">
-    <File Path="supermarket_receipt/src/exercise3/Model/Product.cs" />
+    <File Path="supermarket_receipt/src/exercise3/Product.cs" />
   </Folder>
   <Folder Name="/supermarket_receipt/exercise4/">
-    <File Path="supermarket_receipt/src/exercise4/Model/ShoppingCart.cs" />
+    <File Path="supermarket_receipt/src/exercise4/ShoppingCart.cs" />
   </Folder>
   <Folder Name="/supermarket_receipt/exercise5/">
-    <File Path="supermarket_receipt/src/exercise5/Model/Receipt.cs" />
+    <File Path="supermarket_receipt/src/exercise5/Receipt.cs" />
   </Folder>
   <Folder Name="/supermarket_receipt/exercise6/">
-    <File Path="supermarket_receipt/src/exercise6/Model/ShoppingCart.cs" />
+    <File Path="supermarket_receipt/src/exercise6/ShoppingCart.cs" />
   </Folder>
 </Solution>

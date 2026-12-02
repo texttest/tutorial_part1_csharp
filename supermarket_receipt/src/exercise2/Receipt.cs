@@ -1,8 +1,9 @@
-namespace TextTest.Tutorial.Supermarket.Model;
+namespace TextTest.Tutorial.Supermarket;
 
 public class Receipt
 {
-    private readonly List<ReceiptItem> _items = [];
+    private readonly List<ReceiptItem> _items =
+        [new ReceiptItem(new Product("Welcome to Acme Supermarket!", ProductUnit.Each), 1, 0.00, 0.00)];
     private readonly List<Discount> _discounts = [];
 
     public IReadOnlyList<ReceiptItem> Items => _items;

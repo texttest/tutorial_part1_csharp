@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text;
-using TextTest.Tutorial.Supermarket.Model;
 
 namespace TextTest.Tutorial.Supermarket;
 

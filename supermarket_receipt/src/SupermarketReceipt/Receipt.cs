@@ -1,4 +1,4 @@
-namespace TextTest.Tutorial.Supermarket.Model;
+namespace TextTest.Tutorial.Supermarket;
 
 public class Receipt
 {
@@ -19,7 +19,7 @@ public class Receipt
             }
             foreach (var discount in _discounts)
             {
-                total -= discount.DiscountAmount;
+                total += discount.DiscountAmount;
             }
             return total;
         }

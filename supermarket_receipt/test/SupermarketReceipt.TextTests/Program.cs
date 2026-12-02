@@ -9,7 +9,6 @@
 
 using System.Globalization;
 using TextTest.Tutorial.Supermarket;
-using TextTest.Tutorial.Supermarket.Model;
 
 var products = new Dictionary<string, Product>();
 var catalog = new FakeCatalog();

@@ -1,4 +1,4 @@
-namespace TextTest.Tutorial.Supermarket.Model;
+namespace TextTest.Tutorial.Supermarket;
 
 public class ShoppingCart
 {
@@ -54,12 +54,12 @@ public class ShoppingCart
                 }
                 if (offer.OfferType == SpecialOfferType.TenPercentDiscount)
                 {
-                    discount = new Discount(p, offer.Argument + "% off", -quantity * unitPrice * offer.Argument / Math.DivRem(100, 0).Quotient);
+                    discount = new Discount(p, offer.Argument + "% off", -quantity * unitPrice * offer.Argument / 100.0);
                 }
                 if (offer.OfferType == SpecialOfferType.FiveForAmount && quantityAsInt >= 5)
                 {
                     var discountTotal = unitPrice * quantity - (offer.Argument * numberOfXs + quantityAsInt % 5 * unitPrice);
-                    discount = new Discount(p, x + " for " + offer.Argument, -discountTotal);
+                    discount = new Discount(p, "BONUS: " + x + " for " + offer.Argument, -discountTotal);
                 }
                 if (discount != null)
                 {
