@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TextTest.Tutorial.LogDump</RootNamespace>
+    <!-- For 'dotnet build -t:TextTest': the suite in test/texttest, with config.ld.
+         It's here rather than in LogDump.csproj, so that the tests run once both programs are built. -->
+    <TextTestApp>ld</TextTestApp>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ReadDump doesn't use LogDump's code: this only makes sure LogDump is built too -->
+    <ProjectReference Include="../../src/LogDump/LogDump.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>
