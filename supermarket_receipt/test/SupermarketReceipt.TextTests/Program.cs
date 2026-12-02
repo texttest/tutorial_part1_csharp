@@ -7,55 +7,25 @@
 // A missing file means "nothing of that kind". It then checks out the cart with the real
 // Teller and prints the receipt to stdout. It makes no assertions: the approved output is the assertion.
 
-using System.Globalization;
 using TextTest.Tutorial.Supermarket;
 
-var products = new Dictionary<string, Product>();
 var catalog = new FakeCatalog();
-foreach (var row in ReadCsv("catalog.csv"))
+foreach (var row in CsvFile.ReadRows("catalog.csv"))
 {
-    var product = new Product(row["name"], Enum.Parse<ProductUnit>(row["unit"]));
-    products[product.Name] = product;
-    catalog.AddProduct(product, ParseNumber(row["price"]));
+    catalog.AddProduct(new Product(row["name"], row.Enum<ProductUnit>("unit")), row.Number("price"));
 }
 
 var teller = new Teller(catalog);
-foreach (var row in ReadCsv("offers.csv"))
+foreach (var row in CsvFile.ReadRows("offers.csv"))
 {
-    teller.AddSpecialOffer(
-        Enum.Parse<SpecialOfferType>(row["offer"]),
-        FindProduct(row["name"]),
-        ParseNumber(row["argument"]));
+    teller.AddSpecialOffer(row.Enum<SpecialOfferType>("offer"), catalog.FindProduct(row["name"]), row.Number("argument"));
 }
 
 var cart = new ShoppingCart();
-foreach (var row in ReadCsv("cart.csv"))
+foreach (var row in CsvFile.ReadRows("cart.csv"))
 {
-    cart.AddItemQuantity(FindProduct(row["name"]), ParseNumber(row["quantity"]));
+    cart.AddItemQuantity(catalog.FindProduct(row["name"]), row.Number("quantity"));
 }
 
 var receipt = teller.ChecksOutArticlesFrom(cart);
-Console.Write(new ReceiptPrinter(40).PrintReceipt(receipt));
-
-Product FindProduct(string name) =>
-    products.TryGetValue(name, out var product)
-        ? product
-        : throw new ArgumentException($"Product not in catalog.csv: {name}");
-
-static double ParseNumber(string text) => double.Parse(text, CultureInfo.InvariantCulture);
-
-// Each row of the file as a dictionary, from the names in its first line to the values in the row.
-static IEnumerable<Dictionary<string, string>> ReadCsv(string fileName)
-{
-    if (!File.Exists(fileName))
-    {
-        yield break;
-    }
-    var lines = File.ReadAllLines(fileName);
-    var header = lines[0].Split(',', StringSplitOptions.TrimEntries);
-    foreach (var line in lines.Skip(1).Where(line => !string.IsNullOrWhiteSpace(line)))
-    {
-        var values = line.Split(',', StringSplitOptions.TrimEntries);
-        yield return header.Zip(values).ToDictionary(column => column.First, column => column.Second);
-    }
-}
+Console.Write(new ReceiptPrinter().PrintReceipt(receipt));
