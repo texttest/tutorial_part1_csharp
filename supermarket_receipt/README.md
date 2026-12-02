@@ -1,12 +1,12 @@
 # Supermarket Receipt
 
-This is supposed to represent a fragment of a larger system used in a supermarket. It contains the code for calculating the price of a shopping cart full of items, including any discounts, and printing the receipt. The production code in `src/SupermarketReceipt` contains all the business logic.
+This is supposed to represent a fragment of a larger system used in a supermarket. It contains the code for calculating the price of a shopping cart full of items, including any discounts. The production code in `src/SupermarketReceipt` contains all the business logic.
 
 Supermarket offers are surprisingly fiddly: three for the price of two, ten percent off, two for a fixed price, five for a fixed price... and what happens when you buy four, or six, or sixteen? These are just the kind of rules that are easy to get slightly wrong, and expensive when you do.
 
 ## How the tests work
 
-The code here is a library, not a program, so there is a test rig to get you started: `test/SupermarketReceipt.TestRig`. It reads three csv files from its working folder, containing the product catalog, the special offers and the shopping cart. It calls the production code to check out the cart, then prints the outcome in the form of the receipt.
+The code here is a library, not a program, so there is a test rig to get you started: `test/SupermarketReceipt.TextTest`. It reads three csv files from its working folder, containing the product catalog, the special offers and the shopping cart. It calls the production code to check out the cart, then prints the outcome in the form of a receipt, with the `ReceiptPrinter` beside it.
 
 - `catalog.csv`: name,unit,price - where unit is a `ProductUnit` (`Each` or `Kilo`)
 - `offers.csv`: name,offer,argument - where offer is a `SpecialOfferType` (e.g. `TenPercentDiscount`)

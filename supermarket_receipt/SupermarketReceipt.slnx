@@ -6,7 +6,7 @@
     <Project Path="src/SupermarketReceipt/SupermarketReceipt.csproj" />
   </Folder>
   <Folder Name="/test/">
-    <Project Path="test/SupermarketReceipt.TestRig/SupermarketReceipt.TestRig.csproj" />
+    <Project Path="test/SupermarketReceipt.TextTest/SupermarketReceipt.TextTest.csproj" />
   </Folder>
   <Folder Name="/src/exercise0/">
     <File Path="src/exercise0/Model/Product.cs" />

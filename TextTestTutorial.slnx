@@ -35,7 +35,7 @@
   <Folder Name="/supermarket_receipt/">
     <File Path="supermarket_receipt/README.md" />
     <Project Path="supermarket_receipt/src/SupermarketReceipt/SupermarketReceipt.csproj" />
-    <Project Path="supermarket_receipt/test/SupermarketReceipt.TestRig/SupermarketReceipt.TestRig.csproj" />
+    <Project Path="supermarket_receipt/test/SupermarketReceipt.TextTest/SupermarketReceipt.TextTest.csproj" />
   </Folder>
   <Folder Name="/supermarket_receipt/exercise0/">
     <File Path="supermarket_receipt/src/exercise0/Model/Product.cs" />
