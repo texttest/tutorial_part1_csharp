@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/acme_startup/">
+    <Project Path="acme_startup/src/AcmeService/AcmeService.csproj" />
+  </Folder>
   <Folder Name="/credit_card_validator/">
     <Project Path="credit_card_validator/src/CreditCardValidator/CreditCardValidator.csproj" />
   </Folder>
