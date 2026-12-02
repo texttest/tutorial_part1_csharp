@@ -1,4 +1,4 @@
-# TextTest Tutorial part 1
+# TextTest Tutorial part 1 - C# version
 
 A set of exercises for learning [TextTest](https://texttest.org), an approval testing tool. TextTest runs a program, and compares what it prints, and any files it writes, with output you approved earlier. Whenever they differ, the test fails, and you either fix the program or approve the new output.
 
