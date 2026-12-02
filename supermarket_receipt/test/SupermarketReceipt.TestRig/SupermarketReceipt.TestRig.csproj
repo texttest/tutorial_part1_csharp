@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TextTest.Tutorial.Supermarket</RootNamespace>
+    <!-- For 'dotnet build -t:TextTest': the suite in test/texttest, with config.sr -->
+    <TextTestApp>sr</TextTestApp>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/SupermarketReceipt/SupermarketReceipt.csproj" />
+  </ItemGroup>
+
+</Project>

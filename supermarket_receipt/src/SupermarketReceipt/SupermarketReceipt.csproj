@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>TextTest.Tutorial.Supermarket</RootNamespace>
+  </PropertyGroup>
+
+  <!--
+    Buggy variants of the code, for practising reading test results: see README.md.
+    With '-p:Exercise=3', the files in src/exercise3 are compiled instead of the ones with the same
+    name here, e.g. 'dotnet build -p:Exercise=3'. Without it, the code is as normal.
+  -->
+  <PropertyGroup Condition="'$(Exercise)' != ''">
+    <ExerciseFolder>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), '..', 'exercise$(Exercise)'))</ExerciseFolder>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Exercise)' != ''">
+    <ExerciseSource Include="$(ExerciseFolder)**/*.cs" />
+    <Compile Remove="@(ExerciseSource->'%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Compile Include="@(ExerciseSource)" />
+  </ItemGroup>
+  <Target Name="CheckExercise" BeforeTargets="CoreCompile" Condition="'$(Exercise)' != ''">
+    <Error Condition="!Exists('$(ExerciseFolder)')" Text="No such exercise: there is no folder $(ExerciseFolder)" />
+    <Message Importance="high" Text="SupermarketReceipt: compiling exercise $(Exercise), with @(ExerciseSource->'%(RecursiveDir)%(Filename)%(Extension)', ', ') from $(ExerciseFolder)" />
+  </Target>
+
+</Project>

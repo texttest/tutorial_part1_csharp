@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SupermarketReceipt/SupermarketReceipt.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/SupermarketReceipt.TestRig/SupermarketReceipt.TestRig.csproj" />
+  </Folder>
+</Solution>

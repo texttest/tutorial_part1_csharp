@@ -18,4 +18,8 @@
   <Folder Name="/search_replace/">
     <Project Path="search_replace/src/SearchReplace/SearchReplace.csproj" />
   </Folder>
+  <Folder Name="/supermarket_receipt/">
+    <Project Path="supermarket_receipt/src/SupermarketReceipt/SupermarketReceipt.csproj" />
+    <Project Path="supermarket_receipt/test/SupermarketReceipt.TestRig/SupermarketReceipt.TestRig.csproj" />
+  </Folder>
 </Solution>
